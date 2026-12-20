@@ -1,0 +1,46 @@
+<div class="game-container">
+  <h1>Игра «Быки и коровы»</h1>
+  <p class="rules">Я загадал 4-значное число с уникальными цифрами. Попробуй угадать!</p>
+
+  <div class="controls">
+    <input
+      type="text"
+      id="guess-input"
+      [(ngModel)]="guessInput"
+      (keydown.enter)="onCheckGuess()"
+      placeholder="Например: 1234"
+      maxlength="4"
+      autocomplete="off"
+      [disabled]="gameService.isGameOver"
+    />
+    <button id="check-btn" (click)="onCheckGuess()" [disabled]="gameService.isGameOver">Проверить</button>
+    <button id="new-game-btn" (click)="onNewGame()">Новая игра</button>
+  </div>
+
+  <div *ngIf="gameService.errorMessage" id="error-message" class="error">
+    {{ gameService.errorMessage }}
+  </div>
+  <div *ngIf="!gameService.errorMessage" id="error-message" class="error"></div>
+
+  <div class="info-panel">
+    <p>Попыток сделано: <span id="attempts-count">{{ gameService.attempts }}</span></p>
+
+    <div *ngIf="gameService.isGameOver" id="game-status" class="status">
+      🎉 Победа! Угадано за {{ gameService.attempts }} попыток! Загаданное число {{ gameService.secretNumber }}
+    </div>
+    <div *ngIf="!gameService.isGameOver" id="game-status" class="status"></div>
+  </div>
+
+  <div class="history-container">
+    <h3>История попыток:</h3>
+
+    <p *ngIf="gameService.history.length === 0" class="rules">Попыток пока нет. Сделайте первый ход!</p>
+
+    <div *ngIf="gameService.history.length > 0" id="history-list" class="history-list">
+      <div *ngFor="let record of gameService.history.slice().reverse()" class="history-item">
+        <span class="guess">{{ record.guess }}</span>
+        <span class="result">{{ record.bulls }} бык(ов), {{ record.cows }} коров(ы)</span>
+      </div>
+    </div>
+  </div>
+</div>
